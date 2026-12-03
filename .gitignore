@@ -1,0 +1,14 @@
+*.sys
+*.pdb
+*.obj
+*.lib
+*.exp
+*.ilk
+*.exe
+build/
+x64/
+Debug/
+Release/
+*.user
+*.suo
+.vs/

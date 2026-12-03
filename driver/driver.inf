@@ -1,0 +1,40 @@
+; driver.inf — HWID Spoofer Kernel Driver
+; Install: devcon install driver.inf Root\HWIDSpoofer
+; Or via SCM: sc create HWIDSpoofer binPath= "C:\path\to\HWIDSpoofer.sys" type= kernel start= demand
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = "HWIDSpoofer"
+DriverVer   = 01/01/2024,1.0.0.0
+CatalogFile = HWIDSpoofer.cat
+
+[DestinationDirs]
+DefaultDestDir = 12   ; %windir%\system32\drivers
+
+[DefaultInstall]
+CopyFiles = HWIDSpoofer.CopyFiles
+
+[DefaultInstall.Services]
+AddService = HWIDSpoofer,0x2,HWIDSpoofer.Service
+
+[HWIDSpoofer.CopyFiles]
+HWIDSpoofer.sys
+
+[HWIDSpoofer.Service]
+DisplayName    = "HWID Spoofer Driver"
+ServiceType    = 1    ; SERVICE_KERNEL_DRIVER
+StartType      = 3    ; SERVICE_DEMAND_START
+ErrorControl   = 1    ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %12%\HWIDSpoofer.sys
+LoadOrderGroup = "Extended Base"
+
+[SourceDisksNames]
+1 = "HWID Spoofer Disk"
+
+[SourceDisksFiles]
+HWIDSpoofer.sys = 1
+
+[Strings]
+; empty
