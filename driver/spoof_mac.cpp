@@ -3,6 +3,7 @@
 
 #include "spoof_mac.h"
 #include "driver.h"
+#include <ntstrsafe.h>
 
 static ADAPTER_INFO g_Adapters[MAX_ADAPTERS] = { 0 };
 static ULONG        g_AdapterCount           = 0;
